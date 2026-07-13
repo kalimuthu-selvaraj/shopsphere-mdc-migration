@@ -1,0 +1,50 @@
+.narrow {
+  max-width: 720px;
+}
+
+.step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.step-actions {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.review-block {
+  padding: 16px 0;
+}
+
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.total-row {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.confirmation {
+  text-align: center;
+  padding: 64px 16px;
+
+  .success-icon {
+    font-size: 64px;
+    height: 64px;
+    width: 64px;
+    color: #2e7d32;
+    margin-bottom: 16px;
+  }
+}

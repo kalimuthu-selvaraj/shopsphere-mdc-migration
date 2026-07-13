@@ -1,0 +1,49 @@
+<div class="page-container narrow">
+  <mat-card class="auth-card">
+    <h1>Log in</h1>
+    <p class="hint">
+      This demo uses the public
+      <a href="https://fakestoreapi.com/docs" target="_blank" rel="noopener">Fake Store API</a>.
+      A sample test account is pre-filled below.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword = !hidePassword"
+        >
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        type="submit"
+        [disabled]="form.invalid || loading"
+      >
+        <mat-spinner *ngIf="loading" diameter="18"></mat-spinner>
+        <span *ngIf="!loading">Log in</span>
+      </button>
+    </form>
+
+    <p class="switch-link">
+      New here? <a routerLink="/register">Create an account</a>
+    </p>
+  </mat-card>
+</div>

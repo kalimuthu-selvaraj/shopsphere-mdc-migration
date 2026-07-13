@@ -1,0 +1,58 @@
+<div class="page-container">
+  <a mat-button routerLink="/products">
+    <mat-icon>arrow_back</mat-icon>
+    Back to shop
+  </a>
+
+  <div *ngIf="loading" class="loading-state">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && error" class="empty-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>Couldn't load this product.</p>
+  </div>
+
+  <div *ngIf="!loading && product as p" class="detail-layout">
+    <div class="image-panel">
+      <img [src]="p.image" [alt]="p.title" />
+    </div>
+
+    <div class="info-panel">
+      <mat-chip-listbox>
+        <mat-chip disabled>{{ p.category }}</mat-chip>
+      </mat-chip-listbox>
+
+      <h1>{{ p.title }}</h1>
+
+      <div class="rating">
+        <mat-icon>star</mat-icon>
+        <span>{{ p.rating.rate }} · {{ p.rating.count }} reviews</span>
+      </div>
+
+      <div class="price">{{ p.price | currency }}</div>
+
+      <p class="description">{{ p.description }}</p>
+
+      <mat-divider></mat-divider>
+
+      <div class="quantity-row">
+        <span>Quantity</span>
+        <div class="stepper">
+          <button mat-icon-button (click)="decrement()" [disabled]="quantity <= 1">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="qty-value">{{ quantity }}</span>
+          <button mat-icon-button (click)="increment()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <button mat-raised-button color="primary" class="full-width add-btn" (click)="addToCart()">
+        <mat-icon>add_shopping_cart</mat-icon>
+        Add to cart
+      </button>
+    </div>
+  </div>
+</div>

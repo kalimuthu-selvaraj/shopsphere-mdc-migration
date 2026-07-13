@@ -1,0 +1,38 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <a routerLink="/products" class="brand">
+    <mat-icon>storefront</mat-icon>
+    <span>ShopSphere</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/products" routerLinkActive="active-link">Shop</a>
+
+  <button
+    mat-icon-button
+    routerLink="/cart"
+    [matBadge]="(itemCount$ | async) || 0"
+    matBadgeColor="accent"
+    [matBadgeHidden]="(itemCount$ | async) === 0"
+    aria-label="View cart"
+  >
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+
+  <ng-container *ngIf="currentUser$ | async as user; else loggedOut">
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ user.username }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Log out</span>
+      </button>
+    </mat-menu>
+  </ng-container>
+
+  <ng-template #loggedOut>
+    <a mat-button routerLink="/login">Log in</a>
+  </ng-template>
+</mat-toolbar>

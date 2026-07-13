@@ -1,0 +1,131 @@
+<div class="page-container narrow">
+  <ng-container *ngIf="!orderPlaced; else confirmation">
+    <h1 class="section-title">Checkout</h1>
+
+    <mat-stepper orientation="vertical" linear #stepper>
+      <mat-step [stepControl]="shippingForm" label="Shipping details">
+        <form [formGroup]="shippingForm" class="step-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full name</mat-label>
+            <input matInput formControlName="fullName" />
+            <mat-error *ngIf="shippingForm.get('fullName')?.hasError('required')">
+              Full name is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Address</mat-label>
+            <input matInput formControlName="address" />
+            <mat-error *ngIf="shippingForm.get('address')?.hasError('required')">
+              Address is required
+            </mat-error>
+          </mat-form-field>
+
+          <div class="two-col">
+            <mat-form-field appearance="outline">
+              <mat-label>City</mat-label>
+              <input matInput formControlName="city" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Postal code</mat-label>
+              <input matInput formControlName="postalCode" />
+            </mat-form-field>
+          </div>
+
+          <div class="step-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              type="button"
+              [disabled]="shippingForm.invalid"
+              matStepperNext
+            >
+              Continue to payment
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <mat-step [stepControl]="paymentForm" label="Payment">
+        <form [formGroup]="paymentForm" class="step-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name on card</mat-label>
+            <input matInput formControlName="cardName" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Card number</mat-label>
+            <input matInput formControlName="cardNumber" maxlength="16" placeholder="16 digits" />
+            <mat-error *ngIf="paymentForm.get('cardNumber')?.hasError('pattern')">
+              Enter a valid 16-digit card number
+            </mat-error>
+          </mat-form-field>
+
+          <div class="two-col">
+            <mat-form-field appearance="outline">
+              <mat-label>Expiry (MM/YY)</mat-label>
+              <input matInput formControlName="expiry" placeholder="MM/YY" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>CVV</mat-label>
+              <input matInput formControlName="cvv" maxlength="4" />
+            </mat-form-field>
+          </div>
+
+          <div class="step-actions">
+            <button mat-button type="button" matStepperPrevious>Back</button>
+            <button
+              mat-raised-button
+              color="primary"
+              type="button"
+              [disabled]="paymentForm.invalid"
+              matStepperNext
+            >
+              Review order
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <mat-step label="Review &amp; place order">
+        <div class="review-block" *ngIf="items$ | async as items">
+          <div class="review-row" *ngFor="let item of items">
+            <span>{{ item.product.title }} &times; {{ item.quantity }}</span>
+            <span>{{ item.product.price * item.quantity | currency }}</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="review-row total-row">
+            <span>Total</span>
+            <span>{{ subtotal$ | async | currency }}</span>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button mat-button type="button" matStepperPrevious>Back</button>
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="placingOrder"
+            (click)="placeOrder()"
+          >
+            <mat-spinner *ngIf="placingOrder" diameter="18"></mat-spinner>
+            <span *ngIf="!placingOrder">Place order</span>
+          </button>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </ng-container>
+
+  <ng-template #confirmation>
+    <div class="confirmation">
+      <mat-icon class="success-icon">check_circle</mat-icon>
+      <h1>Order placed!</h1>
+      <p>Your order <strong>{{ orderNumber }}</strong> has been confirmed.</p>
+      <button mat-raised-button color="primary" (click)="backToShop()">
+        Continue shopping
+      </button>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,87 @@
+<div class="page-container">
+  <h1 class="section-title">Your cart</h1>
+
+  <ng-container *ngIf="items$ | async as items">
+    <div *ngIf="items.length === 0" class="empty-state">
+      <mat-icon>remove_shopping_cart</mat-icon>
+      <p>Your cart is empty.</p>
+      <button mat-raised-button color="primary" routerLink="/products">
+        Start shopping
+      </button>
+    </div>
+
+    <div *ngIf="items.length > 0" class="cart-layout">
+      <div class="cart-items">
+        <mat-card *ngFor="let item of items" class="cart-row">
+          <img [src]="item.product.image" [alt]="item.product.title" />
+
+          <div class="row-info">
+            <a [routerLink]="['/products', item.product.id]" class="row-title">{{
+              item.product.title
+            }}</a>
+            <div class="row-price">{{ item.product.price | currency }}</div>
+          </div>
+
+          <div class="row-qty">
+            <button
+              mat-icon-button
+              (click)="updateQuantity(item.product.id, item.quantity - 1)"
+            >
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span>{{ item.quantity }}</span>
+            <button
+              mat-icon-button
+              (click)="updateQuantity(item.product.id, item.quantity + 1)"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+
+          <div class="row-total">
+            {{ item.product.price * item.quantity | currency }}
+          </div>
+
+          <button
+            mat-icon-button
+            color="warn"
+            (click)="remove(item.product.id)"
+            aria-label="Remove item"
+          >
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </mat-card>
+
+        <button mat-button color="warn" (click)="clear()">
+          <mat-icon>clear_all</mat-icon>
+          Clear cart
+        </button>
+      </div>
+
+      <mat-card class="summary-card">
+        <h2>Order summary</h2>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ subtotal$ | async | currency }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span>{{ subtotal$ | async | currency }}</span>
+        </div>
+        <button
+          mat-raised-button
+          color="primary"
+          class="full-width"
+          routerLink="/checkout"
+        >
+          Proceed to checkout
+        </button>
+      </mat-card>
+    </div>
+  </ng-container>
+</div>

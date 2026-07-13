@@ -1,0 +1,88 @@
+<div class="page-container">
+  <h1 class="section-title">Shop all products</h1>
+
+  <div class="filters-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search products</mat-label>
+      <input
+        matInput
+        [ngModel]="searchTerm"
+        (ngModelChange)="onSearchChange($event)"
+        placeholder="e.g. backpack"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select
+        [ngModel]="selectedCategory"
+        (ngModelChange)="onCategoryChange($event)"
+      >
+        <mat-option value="all">All categories</mat-option>
+        <mat-option *ngFor="let c of categories" [value]="c">{{
+          c
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sort by</mat-label>
+      <mat-select
+        [ngModel]="sortBy"
+        (ngModelChange)="onSortChange($event)"
+      >
+        <mat-option value="default">Featured</mat-option>
+        <mat-option value="price-asc">Price: low to high</mat-option>
+        <mat-option value="price-desc">Price: high to low</mat-option>
+        <mat-option value="rating-desc">Top rated</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && error" class="empty-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>Couldn't reach the product API. Please try again shortly.</p>
+  </div>
+
+  <div
+    *ngIf="!loading && !error && filteredProducts.length === 0"
+    class="empty-state"
+  >
+    <mat-icon>search_off</mat-icon>
+    <p>No products match your filters.</p>
+  </div>
+
+  <div class="product-grid" *ngIf="!loading && !error">
+    <mat-card
+      *ngFor="let product of filteredProducts"
+      class="product-card"
+      [routerLink]="['/products', product.id]"
+    >
+      <div class="image-wrap">
+        <img [src]="product.image" [alt]="product.title" />
+      </div>
+      <mat-card-content>
+        <mat-chip-listbox class="category-chip">
+          <mat-chip disabled>{{ product.category }}</mat-chip>
+        </mat-chip-listbox>
+        <h3 class="product-title">{{ product.title }}</h3>
+        <div class="rating">
+          <mat-icon>star</mat-icon>
+          <span>{{ product.rating.rate }} ({{ product.rating.count }})</span>
+        </div>
+        <div class="price">{{ product.price | currency }}</div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="addToCart(product, $event)">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
